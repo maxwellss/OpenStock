@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import TradingViewWidget from "@/components/TradingViewWidget";
 import Panel from "@/components/Panel";
@@ -31,7 +31,7 @@ const readSaved = (): string[] => {
     }
 };
 
-export default function StockChart({ tvSymbol, scriptUrl }: { tvSymbol: string; scriptUrl: string }) {
+export default function StockChart({ tvSymbol, scriptUrl, tabs, ready }: { tvSymbol: string; scriptUrl: string; tabs: ReactNode; ready: boolean }) {
     // null until the browser's saved list is read, so the chart mounts once with the right indicators
     const [studies, setStudies] = useState<string[] | null>(null);
     useEffect(() => setStudies(readSaved()), []);
@@ -60,8 +60,8 @@ export default function StockChart({ tvSymbol, scriptUrl }: { tvSymbol: string; 
     );
 
     return (
-        <Panel title="Chart" sub="Live from TradingView · switch interval and style in the chart" action={menu}>
-            {studies ? (
+        <Panel title="Chart" sub="Live from TradingView · switch interval and style in the chart" action={<div className="flex flex-wrap justify-end gap-1">{menu}{tabs}</div>}>
+            {studies && ready ? (
                 <TradingViewWidget scriptUrl={scriptUrl} config={{ ...CANDLE_CHART_WIDGET_CONFIG(tvSymbol), studies }} height={CHART_HEIGHT} allowExpand />
             ) : (
                 <div className="tv-frame" style={{ height: CHART_HEIGHT }} />
