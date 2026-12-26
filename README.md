@@ -86,6 +86,7 @@
 **Stock pages**
 - TradingView candles with drawing tools (trend lines, Fibonacci, shapes, text) and fullscreen.
 - Pick indicators once (SMA, EMA, Bollinger Bands, VWAP, RSI, MACD, Stochastic, ATR) and they stay on every chart.
+- “My chart” tab: an open-source chart ([KLineChart](https://github.com/klinecharts/KLineChart), Yahoo Finance prices) whose lines, indicators and interval save to your account.
 - Financials, technicals and the company profile.
 - Sentiment from Reddit, X, news and Polymarket (with an Adanos key).
 
